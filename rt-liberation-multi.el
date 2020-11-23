@@ -1,6 +1,6 @@
 ;;; rt-liberation-multi.el --- Emacs interface to RT  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2010, 2014  Free Software Foundation, Inc.
+;; Copyright (C) 2014, 2015, 2016, 2017, 2018, 2019, 2020  Free Software Foundation, Inc.
 ;;
 ;; Authors: Yoni Rabkin <yrk@gnu.org>
 ;;

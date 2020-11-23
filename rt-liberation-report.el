@@ -1,6 +1,6 @@
 ;;; rt-liberation-report.el --- Emacs interface to RT  -*- lexical-binding: t; -*-
 
-;; Copyright (C) 2015  Free Software Foundation, Inc.
+;; Copyright (C) 2014, 2015, 2016, 2017, 2018, 2019, 2020  Free Software Foundation, Inc.
 ;;
 ;; Authors: Yoni Rabkin <yrk@gnu.org>
 ;;
