@@ -29,8 +29,9 @@
 
 ;;; Usage:
 ;;
-
 (require 'rt-liberation)
+(require 'rt-liberation-storage)
+
 
 (defgroup rt-liber-update nil
   "*Check updates for rt-liberation."

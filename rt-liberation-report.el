@@ -31,8 +31,6 @@
 
 
 ;;; Code:
-
-(require 'rt-liberation-rest)
 (require 'rt-liberation)
 
 (defvar rt-liber-report-csv-header
