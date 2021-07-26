@@ -33,7 +33,7 @@
 (require 'org)
 
 (defun rt-org-open (link)
-  "Open the rt LINK.
+  "Opens the rt LINK.
     Open the rt ticket (for links starting with 'id:') or run
     the query (for links starting with 'query:')."
   (require 'rt-liberation)
@@ -47,12 +47,31 @@
     (rt-liber-browse-query (match-string 1 link)))
    (t (error "Unrecognized link type '%s'" link))))
 
+(defun rt-org-store-link ()
+  "Stores an rt link in ticket-browser mode."
+  (require 'rt-liberation)
+  (let* (
+	 (ticket (get-text-property (point) 'rt-ticket))
+	 (link (concat "rt:id:" (rt-liber-ticket-id-only ticket)))
+	 (subject (cdr (assoc "Subject" ticket)))
+	 )
+    (org-link-add-props
+     :link link
+     :description subject
+     )
+    (when ticket link)
+    ))
+
 ;; org-add-link-type is obsolete as of org-mode 9. Instead we will use the
 ;; org-link-set-parameters method
 (if (fboundp 'org-link-set-parameters)
     (org-link-set-parameters "rt"
-			     :follow #'rt-org-open)
-  (org-add-link-type "rt" rt-org-open))
+			     :follow #'rt-org-open
+			     :store  #'rt-org-store-link
+			     )
+  (org-add-link-type "rt" rt-org-open)
+  (add-hook 'org-store-link-functions 'rt-org-store-link)
+  )
 
 ;;; _
 (provide 'rt-liberation-org)
