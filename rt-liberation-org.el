@@ -51,7 +51,9 @@
   "Stores an rt link in ticket-browser mode."
   (require 'rt-liberation)
   (let* (
-	 (ticket (get-text-property (point) 'rt-ticket))
+	 (ticket (or (get-text-property (point) 'rt-ticket)
+		     rt-liber-ticket-local
+		     ))
 	 (link (concat "rt:id:" (rt-liber-ticket-id-only ticket)))
 	 (subject (cdr (assoc "Subject" ticket)))
 	 )
