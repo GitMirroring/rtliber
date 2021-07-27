@@ -49,19 +49,18 @@
 (defun rt-org-store-link ()
   "Stores an rt link in ticket-browser mode."
   (require 'rt-liberation)
-  (let* (
-	 (ticket (or (get-text-property (point) 'rt-ticket)
-		     rt-liber-ticket-local
-		     ))
-	 (link (concat "rt:id:" (rt-liber-ticket-id-only ticket)))
-	 (subject (cdr (assoc "Subject" ticket)))
+  (let ((ticket (or (get-text-property (point) 'rt-ticket)
+		    rt-liber-ticket-local)))
+    (when ticket
+      (let (
+	    (link (concat "rt:id:" (rt-liber-ticket-id-only ticket)))
+	    (subject (cdr (assoc "Subject" ticket)))
+	    )
+	(org-link-add-props
+	 :link link
+	 :description subject
 	 )
-    (org-link-add-props
-     :link link
-     :description subject
-     )
-    (when ticket link)
-    ))
+	link))))
 
 ;; org-add-link-type is obsolete as of org-mode 9. Instead we will use the
 ;; org-link-set-parameters method
