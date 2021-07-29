@@ -64,7 +64,7 @@
    ))
 
 (defun rt-org-store-link ()
-  "Stores an rt link in ticket-browser mode."
+  "Stores an rt link in ticket-browser or ticker-viewer mode."
   (require 'rt-liberation)
   (let ((ticket (or (get-text-property (point) 'rt-ticket)
 		    rt-liber-ticket-local)))
