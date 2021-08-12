@@ -3,7 +3,7 @@
 ;; Copyright (C) 2008-2021 Free Software Foundation, Inc.
 
 ;; Author: Yoni Rabkin <yrk@gnu.org>
-;; Authors: Aaron S. Hawley <aaron.s.hawley@gmail.com>, John Sullivan <johnsu01@wjsullivan.net>
+;; Authors: Aaron S. Hawley <aaron.s.hawley@gmail.com>, John Sullivan <johnsu01@wjsullivan.net>, Yuchen Pei <hi@ypei.me>
 ;; Maintainer: Yoni Rabkin <yrk@gnu.org>
 ;; Version: 2.4rc
 ;; Keywords: rt, tickets
@@ -784,6 +784,18 @@ returned as no associated text properties."
   (when (not (re-search-backward rt-liber-content-regexp (point-min) t))
     (message "no previous section"))
   (goto-char (point-at-bol)))
+
+(defun rt-liber-viewer-move-point-to-section (history-id)
+  "Move point to the beginning of section with HISTORY-ID."
+  (let ((current-history-id (alist-get 'id (rt-liber-viewer2-get-section-data)))
+	(previous-history-id nil))
+    (while (not (or (string-equal history-id current-history-id)
+		    (eq current-history-id previous-history-id)))
+      (setq previous-history-id current-history-id)
+      (rt-liber-viewer2-next-section-in)
+      (setq current-history-id (alist-get 'id (rt-liber-viewer2-get-section-data))))
+    (when (not (string-equal history-id current-history-id))
+      (error "Cannot find section."))))
 
 ;; wrapper functions around specific functions provided by a backend
 (declare-function

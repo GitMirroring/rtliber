@@ -3,6 +3,7 @@
 ;; Copyright (C) 2008-2021 Free Software Foundation, Inc.
 
 ;; Author: Yuchen Pei <hi@ypei.me>
+;; Authors: Yoni Rabkin <yrk@gnu.org>
 ;; Maintainer: Yoni Rabkin <yrk@gnu.org>
 
 ;; This file is a part of rt-liberation.
@@ -36,14 +37,8 @@
       (rt-liber-browse-query (format "id = \"%s\"" id))
       (rt-liber-browser-move-point-to-ticket id)
       (rt-liber-ticket-at-point)
-      (if history-id 
-	  (let ((current-history-id (alist-get 'id (rt-liber-viewer2-get-section-data)))
-		(previous-history-id nil))
-	    (while (not (or (string-equal history-id current-history-id)
-			    (eq current-history-id previous-history-id)))
-	      (setq previous-history-id current-history-id)
-	      (rt-liber-viewer2-next-section-in)
-	      (setq current-history-id (alist-get 'id (rt-liber-viewer2-get-section-data))))))))
+      (when history-id 
+	  (rt-liber-viewer-move-point-to-section history-id))))
    ((string-match "^query:\\(.+\\)" link)
     (rt-liber-browse-query (match-string 1 link)))
    (t (error "Unrecognized link type '%s'" link))))
