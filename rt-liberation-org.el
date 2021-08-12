@@ -38,7 +38,7 @@
       (rt-liber-browser-move-point-to-ticket id)
       (rt-liber-ticket-at-point)
       (when history-id 
-	  (rt-liber-viewer-move-point-to-section history-id))))
+	  (rt-liber-viewer2-move-point-to-section history-id))))
    ((string-match "^query:\\(.+\\)" link)
     (rt-liber-browse-query (match-string 1 link)))
    (t (error "Unrecognized link type '%s'" link))))
