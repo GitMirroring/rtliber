@@ -44,7 +44,7 @@
 	  (history-id (match-string 3 link))
 	  )
       (rt-liber-browse-query (format "id = \"%s\"" id))
-      (rt-liber-next-ticket-in-browser)
+      (rt-liber-browser-move-point-to-ticket id)
       (rt-liber-ticket-at-point)
       (if history-id 
 	  (let (
