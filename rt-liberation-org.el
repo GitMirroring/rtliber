@@ -7,7 +7,7 @@
 ;; Maintainer: Yoni Rabkin <yrk@gnu.org>
 
 ;; This file is a part of rt-liberation.
-
+ 
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as
 ;; published by the Free Software Foundation; either version 3 of the
@@ -57,9 +57,11 @@
 	 :description subject)
 	link))))
 
-(org-link-set-parameters "rt"
-			 :follow #'rt-org-open
-			 :store  #'rt-org-store-link)
+(if (fboundp 'org-link-set-parameters)
+    (org-link-set-parameters "rt"
+			     :follow #'rt-org-open
+			     :store  #'rt-org-store-link)
+  (error "org-link-set-parameters is void. Are you using an old version of Org?"))
 
 ;;; _
 (provide 'rt-liberation-org)
