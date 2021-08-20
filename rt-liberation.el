@@ -747,7 +747,7 @@ With a prefix arg, browse using secondary browser."
   (let ((id (rt-liber-ticket-id-only rt-liber-ticket-local))
 	(browser-function
 	 (if external browse-url-secondary-browser-function
-	   browse-url)))
+	   'browse-url)))
     (if id
 	(funcall browser-function
 		 (concat rt-liber-base-url "Ticket/Display.html?id=" id
